@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сириус.Еда — демо университетского кафе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffc2c1;color:#201915;font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit}button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border:1px solid #201915;border-radius:999px;background:#f8b1a9;color:#201915;font-weight:750;cursor:pointer;text-decoration:none}button:hover,.action:hover{background:#f8cc5e}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #201915;outline-offset:3px}
+.shell{width:min(1120px,calc(100% - 32px));margin-inline:auto}header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;margin-block:20px 14px;background:#fff2cf;border-radius:999px;border:2px solid #201915}header strong{font-size:1.15rem}main{overflow:hidden;border-radius:24px;background:#fff2cf}.hero{background:#aaba75;display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:center;padding:clamp(20px,5vw,56px)}h1{font-size:clamp(3.2rem,8vw,7.5rem);line-height:.83;letter-spacing:-.08em;margin:.2em 0;text-transform:uppercase}.hero img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border:2px solid #201915;border-radius:17px}.hero p{max-width:28ch}.eyebrow{font-weight:750}.menu{padding:clamp(16px,4vw,36px)}h2{font-size:clamp(1.7rem,4vw,2.7rem);margin:.1em 0 .45em}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}.filters label{flex:1;min-width:170px}.filters input,.filters select,dialog input,dialog select{width:100%;padding:8px 11px;background:#fff9e9;border:1px solid #6f5a4d;border-radius:9px;min-height:42px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}.dish{background:#fff8e6;border:1px solid #201915;border-radius:18px;padding:12px;display:grid;gap:8px}.dish img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px}.dish h3,.dish p{margin:0}.dish p{color:#59483a}.dish div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.dish strong{white-space:nowrap}footer{padding:24px 0 34px}dialog{border:2px solid #201915;border-radius:20px;background:#fff2cf;color:#201915;width:min(460px,calc(100% - 24px));padding:22px}dialog::backdrop{background:#20191599}dialog form{display:grid;gap:12px}dialog p{margin:.25rem 0}dialog h2{margin-bottom:.2em}.actions{display:flex;flex-wrap:wrap;gap:8px}.total{display:flex;justify-content:space-between;font-weight:800}.hint{font-size:.9rem}.hidden{display:none}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.hero img{aspect-ratio:16/10}header{padding-inline:13px}}
+</style>
+</head>
+<body>
+<header class="shell"><strong>Сириус.Еда</strong><a href="https://github.com/ArrrinaY/sirius-food-portfolio">Код проекта ↗</a></header>
+<main class="shell">
+<section class="hero"><div><p class="eyebrow">Кафе в кампусе</p><h1>Что на<br>обед?</h1><p>Выбери блюдо и попробуй оформить заказ между парами.</p><a class="action" href="#menu">Смотреть меню ↓</a></div><img src="./posters/hero.webp" alt="Поднос с университетским обедом"></section>
+<section class="menu" id="menu"><h2>Сегодня в меню</h2><p>Демо для портфолио. Заказы и оплата здесь имитируются.</p>
+<div class="filters"><label>Поиск блюда<input id="search" type="search" placeholder="Например, сырники"></label><label>Категория<select id="category"><option value="">Все блюда</option><option>Завтраки</option><option>Основные блюда</option><option>Напитки</option></select></label></div>
+<div class="grid" id="dishes"></div><p id="empty" class="hidden" role="status">Блюда не найдены.</p></section>
+</main>
+<footer class="shell"><a href="https://github.com/ArrrinaY/sirius-food-portfolio">Сириус.Еда на GitHub</a></footer>
+<dialog id="checkout" aria-labelledby="dishTitle">
+<form id="order">
+<h2 id="dishTitle"></h2>
+<p class="hint">Пробный заказ. Промокод PRACTICE10 даёт 10% скидки. Доступно 50 демо-баллов.</p>
+<label>Порции<input id="quantity" type="number" min="1" max="9" value="1" required></label>
+<label>Промокод<input id="promo" placeholder="PRACTICE10" maxlength="24"></label>
+<label>Баллы<input id="points" type="number" min="0" max="50" value="0" required></label>
+<p id="validation" role="status"></p><p class="total"><span>К оплате</span><strong id="total"></strong></p>
+<div class="actions"><button id="submit">Оформить демо-заказ</button><button type="button" id="close">Закрыть</button></div>
+<p id="orderStatus" role="status"></p><button id="cancel" class="hidden" type="button">Отменить демо-заказ</button>
+</form>
+</dialog>
+<script src="./demo.js" defer></script>
+</body></html>
