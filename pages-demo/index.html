@@ -4,33 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Сириус.Еда — демо университетского кафе</title>
+<link rel="stylesheet" href="./storefront.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#ffc2c1;color:#201915;font:16px/1.5 system-ui,sans-serif}
-a{color:inherit}button,input,select{font:inherit}button,.action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem 1rem;border:1px solid #201915;border-radius:999px;background:#f8b1a9;color:#201915;font-weight:750;cursor:pointer;text-decoration:none}button:hover,.action:hover{background:#f8cc5e}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #201915;outline-offset:3px}
-.shell{width:min(1120px,calc(100% - 32px));margin-inline:auto}header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;margin-block:20px 14px;background:#fff2cf;border-radius:999px;border:2px solid #201915}header strong{font-size:1.15rem}main{overflow:hidden;border-radius:24px;background:#fff2cf}.hero{background:#aaba75;display:grid;grid-template-columns:1fr 1.12fr;gap:24px;align-items:center;padding:clamp(20px,5vw,56px)}h1{font-size:clamp(3.2rem,8vw,7.5rem);line-height:.83;letter-spacing:-.08em;margin:.2em 0;text-transform:uppercase}.hero img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover;border:2px solid #201915;border-radius:17px}.hero p{max-width:28ch}.eyebrow{font-weight:750}.menu{padding:clamp(16px,4vw,36px)}h2{font-size:clamp(1.7rem,4vw,2.7rem);margin:.1em 0 .45em}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}.filters label{flex:1;min-width:170px}.filters input,.filters select,dialog input,dialog select{width:100%;padding:8px 11px;background:#fff9e9;border:1px solid #6f5a4d;border-radius:9px;min-height:42px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px}.dish{background:#fff8e6;border:1px solid #201915;border-radius:18px;padding:12px;display:grid;gap:8px}.dish img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px}.dish h3,.dish p{margin:0}.dish p{color:#59483a}.dish div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto}.dish strong{white-space:nowrap}footer{padding:24px 0 34px}dialog{border:2px solid #201915;border-radius:20px;background:#fff2cf;color:#201915;width:min(460px,calc(100% - 24px));padding:22px}dialog::backdrop{background:#20191599}dialog form{display:grid;gap:12px}dialog p{margin:.25rem 0}dialog h2{margin-bottom:.2em}.actions{display:flex;flex-wrap:wrap;gap:8px}.total{display:flex;justify-content:space-between;font-weight:800}.hint{font-size:.9rem}.hidden{display:none}
-@media(max-width:650px){.hero{grid-template-columns:1fr}.hero img{aspect-ratio:16/10}header{padding-inline:13px}}
+.demo-cover,.dish-art--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.demo-note{margin:0 0 16px;color:var(--muted);font-size:.875rem}
+.demo-category{display:inline-flex}
+.demo-empty[hidden],.hidden{display:none!important}
+#checkout{width:min(460px,calc(100% - 24px));border:2px solid var(--ink);border-radius:20px;background:var(--white);color:var(--ink);padding:22px}
+#checkout::backdrop{background:#20191599}
+#checkout form{display:grid;gap:12px}
+#checkout h2,#checkout p{margin:0}
+#checkout .hint{font-size:.875rem}
 </style>
 </head>
 <body>
-<header class="shell"><strong>Сириус.Еда</strong><a href="https://github.com/ArrrinaY/sirius-food-portfolio">Код проекта ↗</a></header>
-<main class="shell">
-<section class="hero"><div><p class="eyebrow">Кафе в кампусе</p><h1>Что на<br>обед?</h1><p>Выбери блюдо и попробуй оформить заказ между парами.</p><a class="action" href="#menu">Смотреть меню ↓</a></div><img src="./posters/hero.webp" alt="Поднос с университетским обедом"></section>
-<section class="menu" id="menu"><h2>Сегодня в меню</h2><p>Демо для портфолио. Заказы и оплата здесь имитируются.</p>
-<div class="filters"><label>Поиск блюда<input id="search" type="search" placeholder="Например, сырники"></label><label>Категория<select id="category"><option value="">Все блюда</option><option>Завтраки</option><option>Основные блюда</option><option>Напитки</option></select></label></div>
-<div class="grid" id="dishes"></div><p id="empty" class="hidden" role="status">Блюда не найдены.</p></section>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Сириус.Еда — к меню"><span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" focusable="false">
+        <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 39h50c-3 11-11 16-25 16S10 50 7 39Z" fill="#fff2cf" />
+          <ellipse cx="32" cy="39" rx="25" ry="8" fill="#e7894d" />
+          <path d="M15 36c0-8 4-12 11-12 6 0 10 5 10 12l-7 3c-6 0-11-1-14-3Z" fill="#aaba75" />
+          <path d="M14 32c2-5 0-13 2-20a9 9 0 0 1 17 2c0 7 1 12 3 16-2 3-6 4-8 1-1-2-2-4-3-6-1 4-4 9-8 10-2 0-3-1-3-3Z" fill="#f8cc5e" />
+          <path d="M19 15c3 0 5-2 6-4 1 2 3 3 6 4v4a6 6 0 0 1-12 0v-4Z" fill="#fff2cf" />
+          <path d="M22 17h.1m5 0h.1m-4 4c1 .8 2 .8 3 0" stroke-width="1.5" />
+          <path d="M27 35h16l-5 4H24Z" fill="#fff2cf" />
+          <path d="M34 25h18l-4 13H31Z" fill="#fff2cf" />
+          <path d="M20 31c1 4 4 6 7 5l5-2c1-1 0-3-2-2l-4 1-2-3" fill="#fff2cf" stroke-width="2" />
+          <path d="M39 31h4" stroke-width="1.5" />
+          <path d="m12 40 2 1m7 1 2 1m26-2 2-1" stroke="#fff2cf" stroke-width="1.8" />
+          <path d="M15 48c3 2 6 3 9 3" stroke-width="1.5" />
+        </g>
+      </svg>
+    </span><span class="brand-copy"><strong>Сириус.Еда</strong></span></a>
+  <nav class="header-links" aria-label="Навигация по витрине">
+    <a class="header-menu-link" href="#menu">Меню</a>
+    <a class="header-action" href="https://github.com/ArrrinaY/sirius-food-portfolio">Код проекта</a>
+  </nav>
+</header>
+<main class="page-shell storefront">
+<section class="hero-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">Кафе в кампусе</p>
+          <h1>Что на<br><em>обед?</em></h1>
+          <p class="hero-description">Выбери блюдо и закажи обед между парами.</p>
+          <div class="hero-actions">
+            <a class="button button--lime" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="demo-cover" src="./posters/hero.webp" alt="">
+        </div>
+        <span class="campus-spark" aria-hidden="true">✳</span>
+      </section>
+  <section class="menu-section" id="menu" aria-labelledby="catalog-title">
+    <div class="section-heading menu-catalog-heading"><div><h2 id="catalog-title">Сегодня в меню</h2></div></div>
+    <p class="demo-note">Демо для портфолио. Заказы и оплата имитируются.</p>
+    <div class="catalog-controls">
+      <div class="catalog-filters" role="group" aria-label="Категории блюд" id="categories"></div>
+      <label class="catalog-search"><span class="visually-hidden">Поиск по меню</span><input id="search" type="search" placeholder="Найти блюдо"></label>
+    </div>
+    <div class="dish-grid" id="dishes"></div>
+    <p id="empty" class="empty-state demo-empty" role="status" hidden>Блюда не найдены</p>
+  </section>
 </main>
-<footer class="shell"><a href="https://github.com/ArrrinaY/sirius-food-portfolio">Сириус.Еда на GitHub</a></footer>
+<footer class="site-footer">
+  <a class="brand brand--footer" href="./"><span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" focusable="false">
+        <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 39h50c-3 11-11 16-25 16S10 50 7 39Z" fill="#fff2cf" />
+          <ellipse cx="32" cy="39" rx="25" ry="8" fill="#e7894d" />
+          <path d="M15 36c0-8 4-12 11-12 6 0 10 5 10 12l-7 3c-6 0-11-1-14-3Z" fill="#aaba75" />
+          <path d="M14 32c2-5 0-13 2-20a9 9 0 0 1 17 2c0 7 1 12 3 16-2 3-6 4-8 1-1-2-2-4-3-6-1 4-4 9-8 10-2 0-3-1-3-3Z" fill="#f8cc5e" />
+          <path d="M19 15c3 0 5-2 6-4 1 2 3 3 6 4v4a6 6 0 0 1-12 0v-4Z" fill="#fff2cf" />
+          <path d="M22 17h.1m5 0h.1m-4 4c1 .8 2 .8 3 0" stroke-width="1.5" />
+          <path d="M27 35h16l-5 4H24Z" fill="#fff2cf" />
+          <path d="M34 25h18l-4 13H31Z" fill="#fff2cf" />
+          <path d="M20 31c1 4 4 6 7 5l5-2c1-1 0-3-2-2l-4 1-2-3" fill="#fff2cf" stroke-width="2" />
+          <path d="M39 31h4" stroke-width="1.5" />
+          <path d="m12 40 2 1m7 1 2 1m26-2 2-1" stroke="#fff2cf" stroke-width="1.8" />
+          <path d="M15 48c3 2 6 3 9 3" stroke-width="1.5" />
+        </g>
+      </svg>
+    </span><span class="brand-copy"><strong>Сириус.Еда</strong><small>Кухня рядом</small></span></a>
+  <a class="admin-link" href="https://github.com/ArrrinaY/sirius-food-portfolio">Код проекта на GitHub</a>
+</footer>
 <dialog id="checkout" aria-labelledby="dishTitle">
-<form id="order">
+<form id="order" class="checkout-form">
 <h2 id="dishTitle"></h2>
 <p class="hint">Пробный заказ. Промокод PRACTICE10 даёт 10% скидки. Доступно 50 демо-баллов.</p>
 <label>Порции<input id="quantity" type="number" min="1" max="9" value="1" required></label>
 <label>Промокод<input id="promo" placeholder="PRACTICE10" maxlength="24"></label>
 <label>Баллы<input id="points" type="number" min="0" max="50" value="0" required></label>
-<p id="validation" role="status"></p><p class="total"><span>К оплате</span><strong id="total"></strong></p>
-<div class="actions"><button id="submit">Оформить демо-заказ</button><button type="button" id="close">Закрыть</button></div>
-<p id="orderStatus" role="status"></p><button id="cancel" class="hidden" type="button">Отменить демо-заказ</button>
+<p id="validation" role="status"></p><p class="checkout-total"><span>К оплате</span><strong id="total"></strong></p>
+<div class="checkout-actions"><button class="button button--dark" id="submit">Оформить демо-заказ</button><button class="add-button" type="button" id="close">Закрыть</button></div>
+<p id="orderStatus" role="status"></p><button id="cancel" class="add-button hidden" type="button">Отменить демо-заказ</button>
 </form>
 </dialog>
 <script src="./demo.js" defer></script>

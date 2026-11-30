@@ -8,16 +8,29 @@ const rub = new Intl.NumberFormat("ru-RU", { style:"currency",currency:"RUB",max
 const modal = get("checkout");
 const form = get("order");
 let selected;
+let category = "";
+const categories = ["", ...new Set(dishes.map((dish) => dish[1]))];
+for (const value of categories) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = value || "Все блюда";
+  button.setAttribute("aria-pressed", String(value === category));
+  button.addEventListener("click", () => {
+    category = value;
+    for (const sibling of get("categories").children) sibling.setAttribute("aria-pressed", String(sibling === button));
+    render();
+  });
+  get("categories").append(button);
+}
 function render() {
   const term = get("search").value.trim().toLocaleLowerCase("ru");
-  const category = get("category").value;
   const visible = dishes.filter(([name,group]) => (!category || category===group) && name.toLocaleLowerCase("ru").includes(term));
   get("dishes").replaceChildren(...visible.map(([name,group,price,asset]) => {
     const card = document.createElement("article");
-    card.className = "dish";
-    card.innerHTML = '<img loading="lazy" alt=""><p></p><h3></h3><div><strong></strong><button type="button">Заказать</button></div>';
+    card.className = "dish-card";
+    card.innerHTML = '<div class="dish-card__art-link"><div class="dish-art dish-art--photo"><img loading="lazy" alt=""></div></div><div class="dish-card__content"><div class="dish-card__meta"><span></span></div><h3 class="dish-card__title"></h3><div class="dish-card__bottom"><strong class="dish-card__price"></strong><button class="add-button" type="button">Заказать</button></div></div>';
     card.querySelector("img").src = "./posters/" + asset + ".webp";
-    card.querySelector("p").textContent=group;
+    card.querySelector(".dish-card__meta span").textContent=group;
     card.querySelector("h3").textContent=name;
     card.querySelector("strong").textContent=rub.format(price);
     const button=card.querySelector("button");
@@ -25,7 +38,7 @@ function render() {
     button.addEventListener("click",()=>open(name,price));
     return card;
   }));
-  get("empty").classList.toggle("hidden",visible.length>0);
+  get("empty").hidden = visible.length > 0;
 }
 function open(name,price) {
   selected=price;
@@ -52,7 +65,6 @@ function quote() {
   return !error&&form.checkValidity();
 }
 get("search").addEventListener("input",render);
-get("category").addEventListener("change",render);
 form.addEventListener("input",quote);
 form.addEventListener("submit",event=>{
   event.preventDefault();
