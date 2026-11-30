@@ -1,24 +1,32 @@
-# Sirius Food
+# Сириус.Еда
 
-A university-café storefront with dish browsing, promo codes, loyalty points,
-sandbox card payments, and a timeline for order cancellations and refunds.
+Веб-приложение университетского кафе. Студент выбирает блюда, применяет промокод и баллы, оформляет заказ и следит за оплатой и возвратом.
 
-## Architecture
+## Что можно попробовать
 
-Next.js and TypeScript power the storefront. FastAPI handles orders and
-payments with PostgreSQL and Redis. RabbitMQ consumers receive events through
-a transactional outbox and apply Saga compensations when an order is cancelled.
-Stripe integration uses test mode only.
+- Найти блюдо по названию или категории и увидеть итоговую цену до оформления.
+- Посмотреть баланс и прогресс до следующего уровня лояльности в профиле.
+- Оплатить заказ тестовой картой Stripe и посмотреть историю заказа.
+- Отменить заказ и проследить, как возвращаются деньги и баллы и восстанавливается промокод.
 
-## Run locally
+## Архитектура
 
-See [deployment instructions](docs/deploy.md) for a separate Docker Compose
-stack, database migrations, and catalog setup. The storefront defaults to
-http://127.0.0.1:8080/menu.
+Витрина написана на Next.js и TypeScript. FastAPI обрабатывает запросы,
+PostgreSQL хранит данные, Redis используется для кеширования и ограничения
+частоты запросов. Transactional Outbox доставляет события в RabbitMQ.
+Подписчики выполняют компенсации Saga при отмене заказа. Оплата работает
+в тестовой песочнице Stripe.
 
-## Check the logic
+## Локальный запуск
 
-Run `python -m pytest tests/practice/test_payments.py tests/practice/test_loyalty.py tests/test_architecture.py -q`.
-The tests cover payment idempotency, webhook verification, discounts, points,
-and compensation. PostgreSQL concurrency and load scenarios use a separate
-database named `practice_test_*`.
+[Инструкция по развёртыванию](docs/deploy.md) описывает запуск через Docker Compose, миграции и заполнение каталога. После настройки витрина доступна по адресу http://127.0.0.1:8080/menu.
+
+## Тесты
+
+```powershell
+python -m pytest tests/practice/test_payments.py tests/practice/test_loyalty.py tests/test_architecture.py -q
+```
+
+Тесты проверяют идемпотентность платежей, подписи вебхуков, расчёт скидок
+и компенсации. Для конкурентных и нагрузочных тестов используется отдельная
+PostgreSQL с именем базы `practice_test_*`.
